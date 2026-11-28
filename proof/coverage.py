@@ -16,7 +16,8 @@ class ProofCoverage:
 
 
 def summarize_coverage(sheet: ProofSheet, approvals: Iterable[Approval]) -> ProofCoverage:
-    by_slot = {record.slot: record for record in approvals if record.sheet_id == sheet.id}
+    # 传入的核准已由调用方按校样或按稿版范围取得；这里按台位归并。
+    by_slot = {record.slot: record for record in approvals}
     approved = []
     missing = []
     for cell in sheet.cells:

@@ -3,10 +3,12 @@ from os import PathLike
 import sqlite3
 from typing import Iterator
 
+from draft.correction import initialize_correction_strips
 from draft.layouts import initialize_working_strips
 from issue.records import initialize_ticket_store
 from pattern.releases import initialize_releases
 from proof.approvals import initialize_approvals
+from proof.correction_approvals import initialize_correction_approvals
 from proof.sheets import initialize_proof_sheets
 
 
@@ -30,4 +32,6 @@ def initialize_database(path: str | PathLike[str]) -> None:
         initialize_working_strips(db)
         initialize_proof_sheets(db)
         initialize_approvals(db)
+        initialize_correction_strips(db)
+        initialize_correction_approvals(db)
         initialize_ticket_store(db)

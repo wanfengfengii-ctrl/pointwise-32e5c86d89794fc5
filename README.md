@@ -26,6 +26,8 @@
 | `GET /drafts/{id}` | | 200，现稿 |
 | `POST /drafts/{id}/turn` | `version`, `first`, `last` | 200，新版布局 |
 | `POST /drafts/{id}/color` | `version`, `slot`, `color` | 200，新版布局 |
+| `POST /drafts/{id}/correction` | `version` | 201，独立勘误样带 |
+| `POST /drafts/{id}/undo-turn` | `version` | 200，撤销第一翻后的新版布局 |
 | `GET /drafts/{id}/proof` | | 200，现版校样 |
 | `POST /drafts/{id}/approve` | `sheet_id`, `slot` | 200，核准与欠核台位 |
 | `POST /drafts/{id}/sign` | `sheet_id` | 201，固定领样 |

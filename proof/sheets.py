@@ -62,6 +62,13 @@ def project_current_sheet(db: Connection, draft_id: int) -> ProofSheet:
     return sheet
 
 
+def find_proof_sheet_for_version(db: Connection, draft_id: int, version: int) -> ProofSheet | None:
+    row = db.execute("""
+        SELECT id FROM proof_sheets WHERE draft_id = ? AND version = ?
+    """, (draft_id, version)).fetchone()
+    return None if row is None else read_proof_sheet(db, row[0])
+
+
 def get_or_create_current_sheet(db: Connection, draft_id: int) -> ProofSheet:
     sheet = project_current_sheet(db, draft_id)
     if sheet.id is not None:

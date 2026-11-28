@@ -6,7 +6,7 @@ import sqlite3
 from urllib.parse import urlsplit
 
 from draft.layouts import DraftNotFound
-from web.draft import draft_page, edit_draft_page
+from web.draft import draft_page, edit_draft_page, open_correction_page
 from web.forms import FormValueError, PageResponse, parse_form, parse_integer_field, render_page
 from web.intake import intake_page, load_pattern_page, open_strip_page
 from web.issue import sign_page, ticket_page
@@ -14,7 +14,7 @@ from web.proof import approve_page, proof_page
 from web.storage import initialize_database, request_transaction
 
 
-_DRAFT_PATH = re.compile(r"/drafts/([^/]+)(?:/(proof|turn|color|approve|sign))?")
+_DRAFT_PATH = re.compile(r"/drafts/([^/]+)(?:/(proof|turn|color|undo-turn|correction|approve|sign))?")
 _TICKET_PATH = re.compile(r"/tickets/([^/]+)")
 _MAX_FORM = 256 * 1024
 
@@ -46,8 +46,10 @@ def _dispatch(db: sqlite3.Connection, method: str, path: str,
             if action == "proof":
                 return proof_page(db, draft_id)
         if method == "POST":
-            if action in ("turn", "color"):
+            if action in ("turn", "color", "undo-turn"):
                 return edit_draft_page(db, draft_id, action, fields)
+            if action == "correction":
+                return open_correction_page(db, draft_id, fields)
             if action == "approve":
                 return approve_page(db, draft_id, fields)
             if action == "sign":

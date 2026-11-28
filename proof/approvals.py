@@ -52,3 +52,15 @@ def approve_slot(db: Connection, draft_id: int, sheet_id: int, slot: int) -> App
         SELECT id, sheet_id, slot FROM approvals WHERE sheet_id = ? AND slot = ?
     """, (sheet_id, slot)).fetchone()
     return Approval(*row)
+
+
+def record_sheet_approval(db: Connection, sheet_id: int, slot: int) -> Approval:
+    """在指定校样格上登记核准；同一格重复办理保留首次核准号。"""
+    db.execute("""
+        INSERT INTO approvals (sheet_id, slot) VALUES (?, ?)
+        ON CONFLICT (sheet_id, slot) DO NOTHING
+    """, (sheet_id, slot))
+    row = db.execute("""
+        SELECT id, sheet_id, slot FROM approvals WHERE sheet_id = ? AND slot = ?
+    """, (sheet_id, slot)).fetchone()
+    return Approval(*row)
